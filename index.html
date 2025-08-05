@@ -2,43 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Launch YouTube Video</title>
+  <title>Simple Quiz</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f0f0f0;
+      background-color: #eef;
       text-align: center;
-      padding-top: 100px;
+      padding: 50px;
     }
 
-    h1 {
-      color: #333;
+    .quiz-container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
     }
 
     button {
-      padding: 15px 30px;
-      font-size: 18px;
-      background-color: #FF0000;
-      color: white;
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 16px;
       border: none;
+      background-color: #007bff;
+      color: white;
       border-radius: 5px;
       cursor: pointer;
     }
 
     button:hover {
-      background-color: #cc0000;
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
 
-  <h1>Watch Our Video!</h1>
-  <button onclick="launchVideo()">Launch YouTube Video</button>
+  <div class="quiz-container">
+    <div class="question" id="question">What is the capital of France?</div>
+    <button onclick="checkAnswer('A')">A) Madrid</button>
+    <button onclick="checkAnswer('B')">B) Paris</button>
+    <button onclick="checkAnswer('C')">C) Rome</button>
+    <div class="result" id="result"></div>
+  </div>
 
   <script>
-    function launchVideo() {
-      // Replace with your video link
-      window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+    function checkAnswer(choice) {
+      const result = document.getElementById("result");
+      if (choice === 'B') {
+        result.innerHTML = "✅ Correct! Paris is the capital of France.";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Wrong! Try again.";
+        result.style.color = "red";
+      }
     }
   </script>
 
